@@ -1,0 +1,11 @@
+p 20000000 m 10500 width 353
+floor(10^60 S) 1253498755699953471643360937905798940369232208332013417063834
+lower numerator mod 10^20 29121363913480027799
+certified floor(2^19999960 S) written
+For S
+coprime witness bits(s) 9965832 bits(max error) 10034168 bits(B*max error) 19999952
+PASS reduced denominator > 10^3000000
+PASS q does not divide 1000000!  fractional part x 10^12 in [348093673615, 348093673616]
+For 1000000! times S
+coprime witness bits(s) 730872 bits(max error) 780243 bits(B*max error) 1511068
+PASS reduced denominator > 10^220000

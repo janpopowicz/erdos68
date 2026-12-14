@@ -1,0 +1,135 @@
+✔ [1065/1706] Built Erdos68.Raw (219ms)
+✔ [1923/1928] Built Erdos68.Settings (135ms)
+✔ [1924/1928] Built Erdos68.Find (650ms)
+✔ [1925/1928] Built Erdos68.Series (935ms)
+✔ [1926/1928] Built Erdos68.Blocks (911ms)
+ℹ [1927/1928] Built Erdos68.Enclosure (957ms)
+info: Erdos68/Enclosure.lean:112:0: 'E68.Enclosure.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1928/1928] Built Erdos68.Farey (954ms)
+info: Erdos68/Farey.lean:69:0: 'E68.Witness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1928 jobs).
+✔ [4/6] Built Erdos68.Compute (443ms)
+✔ [5/6] Built Erdos68.Params (386ms)
+ℹ [6/6] Built Erdos68.Head (83s)
+info: Erdos68/Head.lean:199:0: 'E68.headProof' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range001 (138s)
+info: Erdos68/Range001.lean:262:0: 'E68.bigFactProof' does not depend on any axioms
+info: Erdos68/Range001.lean:352:0: 'E68.batch1' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range002 (67s)
+info: Erdos68/Range002.lean:158:0: 'E68.batch2' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range003 (47s)
+info: Erdos68/Range003.lean:114:0: 'E68.batch3' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range004 (67s)
+info: Erdos68/Range004.lean:158:0: 'E68.batch4' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range006 (77s)
+info: Erdos68/Range006.lean:162:0: 'E68.batch6' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range009 (68s)
+info: Erdos68/Range009.lean:154:0: 'E68.batch9' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range013 (63s)
+info: Erdos68/Range013.lean:142:0: 'E68.batch13' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range018 (57s)
+info: Erdos68/Range018.lean:138:0: 'E68.batch18' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range024 (60s)
+info: Erdos68/Range024.lean:142:0: 'E68.batch24' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range032 (54s)
+info: Erdos68/Range032.lean:130:0: 'E68.batch32' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range041 (50s)
+info: Erdos68/Range041.lean:134:0: 'E68.batch41' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range051 (43s)
+info: Erdos68/Range051.lean:111:0: 'E68.batch51' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range062 (37s)
+info: Erdos68/Range062.lean:74:0: 'E68.batch62' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range074 (34s)
+info: Erdos68/Range074.lean:79:0: 'E68.batch74' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range087 (29s)
+info: Erdos68/Range087.lean:84:0: 'E68.batch87' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range101 (23s)
+info: Erdos68/Range101.lean:89:0: 'E68.batch101' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range116 (17s)
+info: Erdos68/Range116.lean:94:0: 'E68.batch116' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range132 (13s)
+info: Erdos68/Range132.lean:94:0: 'E68.batch132' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [6/6] Built Erdos68.Range148 (7.1s)
+info: Erdos68/Range148.lean:74:0: 'E68.batch148' does not depend on any axioms
+Build completed successfully (6 jobs).
+ℹ [1925/1954] Replayed Erdos68.Enclosure
+info: Erdos68/Enclosure.lean:112:0: 'E68.Enclosure.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1926/1954] Replayed Erdos68.Farey
+info: Erdos68/Farey.lean:69:0: 'E68.Witness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1930/1954] Replayed Erdos68.Head
+info: Erdos68/Head.lean:199:0: 'E68.headProof' does not depend on any axioms
+ℹ [1931/1954] Replayed Erdos68.Range001
+info: Erdos68/Range001.lean:262:0: 'E68.bigFactProof' does not depend on any axioms
+info: Erdos68/Range001.lean:352:0: 'E68.batch1' does not depend on any axioms
+ℹ [1932/1954] Replayed Erdos68.Range002
+info: Erdos68/Range002.lean:158:0: 'E68.batch2' does not depend on any axioms
+ℹ [1933/1954] Replayed Erdos68.Range003
+info: Erdos68/Range003.lean:114:0: 'E68.batch3' does not depend on any axioms
+ℹ [1934/1954] Replayed Erdos68.Range004
+info: Erdos68/Range004.lean:158:0: 'E68.batch4' does not depend on any axioms
+ℹ [1935/1954] Replayed Erdos68.Range006
+info: Erdos68/Range006.lean:162:0: 'E68.batch6' does not depend on any axioms
+ℹ [1936/1954] Replayed Erdos68.Range009
+info: Erdos68/Range009.lean:154:0: 'E68.batch9' does not depend on any axioms
+ℹ [1937/1954] Replayed Erdos68.Range013
+info: Erdos68/Range013.lean:142:0: 'E68.batch13' does not depend on any axioms
+ℹ [1938/1954] Replayed Erdos68.Range018
+info: Erdos68/Range018.lean:138:0: 'E68.batch18' does not depend on any axioms
+ℹ [1939/1954] Replayed Erdos68.Range024
+info: Erdos68/Range024.lean:142:0: 'E68.batch24' does not depend on any axioms
+ℹ [1940/1954] Replayed Erdos68.Range032
+info: Erdos68/Range032.lean:130:0: 'E68.batch32' does not depend on any axioms
+ℹ [1941/1954] Replayed Erdos68.Range041
+info: Erdos68/Range041.lean:134:0: 'E68.batch41' does not depend on any axioms
+ℹ [1942/1954] Replayed Erdos68.Range051
+info: Erdos68/Range051.lean:111:0: 'E68.batch51' does not depend on any axioms
+ℹ [1943/1954] Replayed Erdos68.Range062
+info: Erdos68/Range062.lean:74:0: 'E68.batch62' does not depend on any axioms
+ℹ [1944/1954] Replayed Erdos68.Range074
+info: Erdos68/Range074.lean:79:0: 'E68.batch74' does not depend on any axioms
+ℹ [1945/1954] Replayed Erdos68.Range087
+info: Erdos68/Range087.lean:84:0: 'E68.batch87' does not depend on any axioms
+ℹ [1946/1954] Replayed Erdos68.Range101
+info: Erdos68/Range101.lean:89:0: 'E68.batch101' does not depend on any axioms
+ℹ [1947/1954] Replayed Erdos68.Range116
+info: Erdos68/Range116.lean:94:0: 'E68.batch116' does not depend on any axioms
+ℹ [1948/1954] Replayed Erdos68.Range132
+info: Erdos68/Range132.lean:94:0: 'E68.batch132' does not depend on any axioms
+ℹ [1949/1954] Replayed Erdos68.Range148
+info: Erdos68/Range148.lean:74:0: 'E68.batch148' does not depend on any axioms
+ℹ [1951/1954] Built Erdos68.Enclosed (320ms)
+info: Erdos68/Enclosed.lean:51:0: 'E68.enclosureProof' does not depend on any axioms
+ℹ [1952/1954] Built Erdos68.Bounds (11s)
+info: Erdos68/Bounds.lean:12:2: denominator bit lengths 9965832, 9965832
+info: Erdos68/Bounds.lean:17:2: denominator bit lengths 730873, 730872
+info: Erdos68/Bounds.lean:26:0: 'E68.numerical' does not depend on any axioms
+info: Erdos68/Bounds.lean:27:0: 'E68.numericalScaled' does not depend on any axioms
+info: Erdos68/Bounds.lean:28:0: 'E68.decimalCheck' does not depend on any axioms
+ℹ [1953/1954] Built Erdos68 (763ms)
+info: Erdos68.lean:28:0: 'E68.denominator_restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1954 jobs).
+'E68.enclosureProof' does not depend on any axioms
+'E68.numerical' does not depend on any axioms
+'E68.numericalScaled' does not depend on any axioms
+'E68.decimalCheck' does not depend on any axioms
+'erdos68_finite_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed 1072.19 seconds, user 1051.32, sys 19.42, RSS 2978.64 MiB, exit 0

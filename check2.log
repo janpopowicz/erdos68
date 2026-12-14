@@ -1,0 +1,13 @@
+head 21 blocks in 14.5315 s
+power 1 through n=1075624 at 15.2321 s
+power 20 through n=68404 at 26.8622 s
+power 40 through n=36466 at 37.8714 s
+power 60 through n=25285 at 47.4669 s
+power 80 through n=19517 at 55.9105 s
+power 100 through n=15974 at 63.1983 s
+power 120 through n=13567 at 69.5432 s
+power 140 through n=11820 at 74.8153 s
+power 160 through n=10492 at 79.3843 s
+power 180 through n=9446 at 83.2195 s
+columns 197 done at 85.9388 s
+total 90.3196 s
