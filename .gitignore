@@ -1,0 +1,11 @@
+.work/
+lean/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+__pycache__/
+certificate
+*.tmp
+
+*.log

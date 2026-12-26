@@ -40,7 +40,7 @@ $$
 $$
 holds along the **full sequence** for all the parameters in the statement. In particular one cannot prove irrationality by finding a subsequence of small positive errors after clearing these denominators. For $\alpha<1/2$ or $B>30$ the proof below is elementary. The [supplement on small primes](small-primes.md) covers the remaining square-root splits, including $\alpha=1/2$ and $B=1$, using two standard theorems about primes in progressions.
 
-All arguments in these two notes are proposed proofs. They have not been independently reviewed or verified in Lean. The separate Lean proof concerns finite denominator exclusions for $S$.
+The finite-field lemma (1) is verified in Lean. The remaining arguments in these two notes are proposed proofs without independent review. There is also a separate Lean proof of finite denominator exclusions for $S$.
 
 ## Size and common denominator
 
@@ -77,30 +77,34 @@ Summing $e_p\log p$ separately for $p\le m$ and $m<p\le N$ gives at most $(1+o(1
 
 ## A finite-field counting lemma
 
-If $K,R\to\infty$ with $R<p$, then uniformly over primes $p$,
-$$
- \#\left\{1\le k\le K,\ 0\le r\le R:
-    \sum_{i=0}^r (i!)^{-k}=0\ \text{in }\mathbb F_p\right\}=o(KR). \tag{1}
-$$
-Here and below endpoints of counts can be rounded down.
+Here is a quantitative version of the cancellation estimate. The [Lean statement](lean/AuditCancellation.lean) and [proof](lean/Cancellation.lean) cover this lemma including arbitrary shifts.
 
-We use the following elementary observation. Given $d\ge 1$ and $\eta>0$, a sum
-$f(k)=\sum_{i=1}^d c_i a_i^k$ over any field with all $a_i,c_i\ne0$ can vanish for at least $\eta K$ integers in $[1,K]$, for sufficiently large $K$, only if some $a_i/a_j$ with $i\ne j$ has multiplicative order bounded in terms of $d,\eta$. For $d=1$ there are no zeros. In the induction step, among successive zeros at most $K/H$ gaps can exceed $H=\lceil4/\eta\rceil$. Thus one $h\le H$ occurs for at least $\eta K/(2H)$ pairs. At the first members of these pairs,
+**Lemma.** Let $p$ be prime and let $a,b,K,R$ be nonnegative integers with $a+R\le p$. For an integer $D\ge1$, assume $K\ge D^3$ and $R\ge D^{3D+7}$. Then
 $$
- f(k+h)-a_1^h f(k)=\sum_{i=2}^d c_i(a_i^h-a_1^h)a_i^k=0.
+ \#\left\{(k,r):\ b\le k<b+K,\quad a\le r<a+R,\quad
+   \sum_{i=0}^r (i!)^{-k}=0\ \text{in }\mathbb F_p\right\}\le \frac{5KR}{D}. \tag{1}
 $$
-A coefficient vanishing gives the desired order bound directly. Otherwise use induction with density $\eta/(2H)$.
+In particular the count is $o(KR)$ uniformly as both side lengths tend to infinity. The sum uses inverses in the prime field. The factorials here are all nonzero modulo $p$.
 
-If (1) fails for some fixed positive density, order the zero positions $r$ in each row $k$. The same short-gap argument, summing over rows, gives a bounded $d\ge1$ for which a positive proportion of pairs $(k,r)$ have zeros at both $r$ and $r+d$. Indeed at most $K$ last positions and at most $KR/H$ gaps longer than $H$ are lost. By averaging, a positive proportion of $r$'s then have a positive proportion of $k$'s satisfying
+**Proof.** Write $P_j(X)=X(X-1)\cdots(X-j+1)$ with $P_0=1$, and $H=D^3$. Call a pair counted on the left a zero. If both $(k,r-d)$ and $(k,r)$ are zeros with $1\le d\le D$, subtract the two sums and multiply by $(r!)^k$. This gives
 $$
- \sum_{i=1}^d ((r+i)!)^{-k}=0.
+   \sum_{j=0}^{d-1}P_j(r)^k=0.
 $$
-The observation forces, for each such $r$, an equation
+For each fixed $k$ at most $R/D+1$ zeros lack a preceding zero in the same row within distance $D$, by dividing into consecutive blocks of length $D$.
+
+Fix a distance $d$. For every $0\le e_0<\cdots<e_{d-1}<H$, form the polynomial
 $$
- \left(\prod_{t=i+1}^j(r+t)\right)^h=1\pmod p
- \qquad(1\le i<j\le d)
+   V_e(X)=\det\big(P_j(X)^{e_i}\big)_{0\le i,j<d}.
 $$
-with bounded $h$. Only boundedly many $r$'s can work, by the root bound for a nonzero polynomial over a field and $R<p$. This contradicts $R\to\infty$ and proves (1).
+The diagonal product is monic of degree $\sum_i i e_i$. Every other product has smaller degree by the strict rearrangement inequality. Thus $V_e$ is nonzero, including in positive characteristic, and has degree at most $H d^2$. The union of the root sets over all $e$ contains at most $H^d H d^2$ residues. The allowed $r$ represent distinct residues.
+
+For any other $r$, fewer than $d$ exponents in each interval $[s,s+H)$ can satisfy the equation for $P_j(r)$. Otherwise select $d$ such exponents $s+e_i$. The corresponding invertible matrix would kill the vector $(P_j(r)^s)_{0\le j<d}$, whose first entry is 1. This is impossible.
+
+Summing the isolated zeros and the counts for all distances gives at most
+$$
+ K(R/D+1)+D\left(RD(K/H+1)+K H^D H D^2\right).
+$$
+Since $H\le K$, $D\le R$ and $D^4 H^{D+1}\le R$, the three terms are bounded by $2KR/D$, $2KR/D$ and $KR/D$, respectively. This proves (1).
 
 ## Large primes
 
@@ -241,3 +245,39 @@ For $\alpha=1/2$ the [supplement](small-primes.md) proves that the coefficient $
 For the matching estimate in density, add just the primes from $X^{1/2+\epsilon}$ through $X^{1-\epsilon}$ to the bounds giving (4). These exceed $\sqrt N$ throughout the dyadic interval for large $X$. The weight lost on the exceptional indices for each such prime is at most $O(1/p)$, with $o(X)$ exceptional indices uniformly per prime. Since $\sum 1/p$ in this range is bounded, the average loss is $o(1)$. Markov's inequality shows that for each fixed positive tolerance the proportion with larger loss tends to zero.
 
 The additional weight tends to $\log((1-\epsilon)/(1/2+\epsilon))$ up to an error tending to zero in density. Sending $\epsilon\downarrow0$ supplies the missing $\log 2$. Together with the upper bound this gives the stated convergence on dyadic intervals, and summing dyadically proves natural density on the full sequence.
+
+## A rate for the convergence in density
+
+In fact (1) gives a rate for the mean absolute deviation. For $X\to\infty$ through integers,
+$$
+ \frac1X\sum_{X\le N<2X}
+ \left|\frac{\log Q_N}{F(N)}-\left(1+\log(1/\alpha)\right)\right|
+ \ll_{\alpha,B}\frac{(\log\log X)^2}{\log X}. \tag{R}
+$$
+This strengthens the density statement but still allows exceptional single indices. This section uses the elementary bound (4) and does not require the supplement.
+
+Put $Y=\log X$ and keep the primes
+$$
+ \sqrt X\,Y^2 < p \le X/Y^3.
+$$
+The argument for large primes above applies uniformly in this interval. In the comparison with $n\ge2p$ the margin $\gg X/(p\log X)$ is now $\gg Y^2$. With $K=X/p$, $R=p^2/X$, the possible $(k_p,r)$ lie in a rectangle with integral side lengths at most $C K$ and $C R$ for an absolute constant $C$. We may take both lengths at least $K$ and $R$, respectively, by enlarging the rectangle. It can start at $(0,0)$ and still have second side length at most $p$, since $R/p\le Y^{-3}$.
+
+For $u=\log R$ choose
+$$
+ D=\left\lfloor\min\left(K^{1/3},\frac{u}{10\log u}\right)\right\rfloor.
+$$
+Both $K$ and $u$ tend uniformly to infinity. For large $X$, $(3D+7)\log D\le u$, so (1) applies. Using the $O(K)$ possible indices per pair, the number of $N$ losing any exponent for this $p$ is
+$$
+ \ll K^2R\left(K^{-1/3}+\frac{\log u}{u}\right)
+ \ll X\left(Y^{-1}+\frac{\log u}{u}\right).
+$$
+A prime without cancellation contributes at least $1/p-(\log p)/T$ to the normalized logarithm. The total rounding cost here is $O(1/Y)$ by the elementary prime estimates.
+
+The mean missing weight is therefore at most
+$$
+ \ll \sum_{p}\frac1p\left(Y^{-1}+\frac{\log u}{u}\right)
+ \ll \frac{(\log Y)^2}{Y},
+$$
+where the sum is over the retained interval only. Indeed, each unit interval in $u=2\log p-Y$ has prime reciprocal weight $O(1/Y)$ by $\pi(x)\ll x/\log x$, and $\sum_{2\le j\le Y} (\log j)/j\ll (\log Y)^2$. The reciprocal weight of the whole retained interval is $\log 2+O((\log Y)/Y)$ by the prime estimates.
+
+The uniform lower bound (4) before adding these primes is $1+\log(1/(2\alpha))+O_{\alpha,B}((\log Y)/Y)$. The upper bound from the first section is $1+\log(1/\alpha)+O_{\alpha,B}((\log Y)/Y)$, by keeping the errors in those same prime sums. Together these prove (R). The argument also applies with $\log(Q_N(S-A_N))/F(N)$ centered at $\log(1/\alpha)$ because the truncation contributes $-1+O(1/N)$.

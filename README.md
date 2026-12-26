@@ -6,7 +6,7 @@ $$
 $$
 The [problem page](https://www.erdosproblems.com/68) lists the question as open. For previous work on finite exclusions and partial-sum denominators, see the [aiXiv index for Problem 68](https://aixiv.online/problems/erdos-68) and [Will Cook's article on integer linear forms](https://wcook04.github.io/practical-formal-verification/maths/papers/erdos-68-factorial-denominator-irrationality.html).
 
-## Two partial results
+## Partial results
 
 1. **Finite exclusion.** If $S=a/q$ for integers $a,q$ with $q>0$, the [Lean proof](lean/README.md) gives
    $$
@@ -14,11 +14,29 @@ The [problem page](https://www.erdosproblems.com/68) lists the question as open.
    \frac{q}{\gcd(q,1\,000\,000!)}>10^{220\,000}.
    $$
    The second inequality bounds the reduced denominator of $1\,000\,000!\, S$. Large denominators remain possible. The [Lean audit](lean/Audit.lean) checks the statement for the real infinite sum. The C++ computation below provides a separate, faster check with different final witnesses.
-2. **An obstruction to a particular proof.** [The mathematical note](truncations.md) studies rational truncations formed by keeping a short initial segment exactly and expanding each remaining summand into powers $(n!)^{-k}$ through denominator $N!$. When the initial segment ends just before $\lfloor\sqrt N/\log N\rfloor$, the logarithm of the **reduced** denominator, divided by $\log(N!)$, tends to $1+\log 2$ in natural density. The error has size $(N!)^{-1+o(1)}$. Thus multiplying by the reduced denominator typically makes the error grow. The [small-prime argument](small-primes.md) further gives divergence of the scaled error at **every sufficiently large cutoff** for this split. These notes are proposed proofs, without formal verification or independent review.
+2. **An infinite bound checked in Lean.** Keep the terms before $m$ exact and replace each later term by the sum of its geometric powers $(n!)^{-j}$ with $(n!)^j\le N!$. For this approximation $A$ and its reduced denominator $Q$, [Lean proves](lean/AuditObstruction.lean)
+   $$
+   Q(S-A)>(N!)^{1/25}\qquad(m^6\le N,\ N\ge3^{2400}).
+   $$
+   For any fixed split the product grows faster than every fixed power of $N!$. The [proof outline](verified-obstruction.md) explains why prime powers survive cancellation. This rules out a particular small-tail argument for irrationality.
+3. **Choosing the best split.** The [adaptive split argument](adaptive-splits.md) gives
+   $$
+   \min_{2\le m\le 2\sqrt N}\frac{\log Q}{\log(N!)}\longrightarrow 1+\log 2
+   \quad\text{in natural density}.
+   $$
+   Here $m$ can depend on $N$ and the exact reduction of the fractions. The [main note](truncations.md) gives quantitative estimates at particular splits. For $m=\lfloor\sqrt N/\log N\rfloor$ the [small-prime argument](small-primes.md) further gives $Q(S-A)\to\infty$ at every sufficiently large cutoff. For any fixed $0<\alpha<1$ and $m=\lfloor N^\alpha\rfloor$, the [moving split argument](moving-split.md) gives the lower bound $1+\log(1/\alpha)-o(1)$ in density for the normalized logarithm. The full asymptotic arguments in these notes have not been formally verified or independently reviewed.
+
+## Counting cancellation modulo primes
+
+A separate [Lean theorem](lean/Cancellation.lean) applies to all primes. In any rectangle of $K$ consecutive nonnegative exponents $k$ and $R$ consecutive indices $0\le r<p$, the number of pairs with
+$$
+  \sum_{i=0}^r ((i!)^{-1})^k=0 \pmod p
+$$
+is at most $5KR/D$ for each integer $D\ge1$ satisfying $D^3\le K$ and $D^{3D+7}\le R$. In particular the fraction goes to zero uniformly as $K,R\to\infty$. The same estimate holds for an arbitrary target $c(k,r)$ in place of zero if one adds the number of changes of target between consecutive positions in the same row. The [application](truncations.md#a-rate-for-the-convergence-in-density) gives a mean absolute error of order at most $(\log\log X)^2/\log X$ for the normalized logarithm on $X\le N<2X$. This asymptotic deduction uses additional estimates outside Lean.
 
 ## Relation to prior work
 
-The [forum discussion](https://www.erdosproblems.com/forum/thread/68#post-8969) studies the least common multiple of the ordinary denominators $n!-1$. [Yi Yu's December 3 preprint](https://aixiv.online/abs/2612.01509) studies large primes in the reduced denominators of the ordinary partial sums. The two notes here treat a different family of rational approximations built from the known geometric expansion. I did not locate the same reduced-denominator theorem in these sources. This search does not establish priority.
+The [forum discussion](https://www.erdosproblems.com/forum/thread/68#post-8969) studies the least common multiple of the ordinary denominators $n!-1$. [Yi Yu's December 3 preprint](https://aixiv.online/abs/2612.01509) studies large primes in the reduced denominators of the ordinary partial sums. The notes here treat a different family of rational approximations built from the known geometric expansion. I did not locate the same reduced-denominator theorem in these sources. This search does not establish priority.
 
 A [December 12 report](https://raw.githubusercontent.com/caolvchong218/open-math-agents/aad4cd7719d67dd26c2dc4f91de2e8710c77aca5/research/lts-20261212/erdos68/README.md) gives a Lean-checked bound $q>10^{33\,110}$. The finite bounds above raise the precision and also constrain the part left after dividing out the gcd with a large factorial. Finite exclusion and the underlying determinant argument were known before this calculation.
 
